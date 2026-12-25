@@ -184,7 +184,9 @@ export default function MethodeSection() {
         canvas.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const ch =
         canvas.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      if (cw <= 0 || ch <= 0) return;
+      // canevas détaché (page quittée) : tailles NaN ; image pas encore
+      // chargée : dimensions nulles. Dans les deux cas, on ne dessine rien.
+      if (!(cw > 0) || !(ch > 0) || !img.naturalWidth || !img.naturalHeight) return;
       const scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = Math.max(1, Math.round(img.naturalWidth * scale * dpr));

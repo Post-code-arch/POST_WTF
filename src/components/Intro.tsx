@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRouter } from "next/navigation";
 import POSTLogo from "./POSTLogo";
+import Entree, { type Choix } from "./Entree";
 import { INTRO_KEY } from "@/lib/intro";
 import styles from "./Intro.module.css";
 
@@ -20,12 +22,15 @@ const PROJETS: [string, string][] = [
 const MIN_MS = 1800;
 /** cadence du défilement des projets */
 const FLIP_MS = 150;
+/** où mène l'entrée Production (en attendant une partie prod dédiée) */
+const ENTREE_PROD = "/offres/film";
 
 /**
  * Intro plein écran à l'arrivée sur le site : les projets défilent au
  * centre, le compteur monte et le grand logo POST_ se remplit de gauche à
- * droite à mesure que la page charge (événement `load`). À 100, l'écran se
- * lève et découvre la page.
+ * droite à mesure que la page charge (événement `load`). À 100 : sur
+ * l'accueil, l'écran se partage en deux entrées (Agence / Production) ;
+ * ailleurs, il se lève et découvre la page.
  * Rendue dès le HTML (elle couvre la page avant l'hydratation) ; masquée
  * d'emblée par le script de tête si la session l'a déjà vue, et sur le
  * portfolio /kamil-grimes. Pas d'intro si l'utilisateur limite les animations.
@@ -33,7 +38,10 @@ const FLIP_MS = 150;
 export default function Intro() {
   const ref = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
+  const sortirRef = useRef<() => void>(() => {});
   const [actif, setActif] = useState(0);
+  const [phase, setPhase] = useState<"chargement" | "entree">("chargement");
+  const router = useRouter();
 
   useEffect(() => {
     const el = ref.current;
@@ -62,6 +70,15 @@ export default function Intro() {
     let p = 0;
     let raf = 0;
     let exitTimer = 0;
+    // l'écran se lève et rend la page
+    const sortir = () => {
+      el.classList.add(styles.exit);
+      exitTimer = window.setTimeout(() => {
+        root.dataset.intro = "done";
+        root.style.overflow = prevOverflow;
+      }, 1100);
+    };
+    sortirRef.current = sortir;
     const tick = (now: number) => {
       const fini = loaded && now - t0 >= MIN_MS;
       const cible = fini ? 1 : Math.min(0.9, (now - t0) / MIN_MS);
@@ -74,16 +91,16 @@ export default function Intro() {
         raf = requestAnimationFrame(tick);
         return;
       }
-      // 100 : on fige le défilement, puis l'écran se lève
+      // 100 : on fige le défilement ; sur l'accueil, l'écran se partage
+      // en deux entrées, ailleurs il se lève
       window.clearInterval(flip);
-      el.classList.add(styles.exit);
       try {
         sessionStorage.setItem(INTRO_KEY, "1");
       } catch {}
-      exitTimer = window.setTimeout(() => {
-        root.dataset.intro = "done";
-        root.style.overflow = prevOverflow;
-      }, 1100);
+      if (window.location.pathname === "/") {
+        el.classList.add(styles.partage);
+        setPhase("entree");
+      } else sortir();
     };
     raf = requestAnimationFrame(tick);
 
@@ -96,8 +113,21 @@ export default function Intro() {
     };
   }, []);
 
+  const choisir = (c: Choix) => {
+    if (c === "prod") {
+      // on change de page sous l'écran, puis il se lève
+      router.push(ENTREE_PROD);
+      window.setTimeout(() => sortirRef.current(), 450);
+    } else sortirRef.current();
+  };
+
   return (
-    <div ref={ref} className={styles.intro} style={{ "--p": 0 } as CSSProperties} aria-hidden>
+    <div
+      ref={ref}
+      className={styles.intro}
+      style={{ "--p": 0 } as CSSProperties}
+      aria-hidden={phase === "chargement"}
+    >
       <div className={styles.top}>
         <span>(Chargement)</span>
         <span>Alger · 36.7°N</span>
@@ -124,6 +154,8 @@ export default function Intro() {
         <POSTLogo className={styles.logoGhost} />
         <POSTLogo className={styles.logoFill} />
       </div>
+
+      {phase === "entree" && <Entree onChoix={choisir} />}
     </div>
   );
 }
