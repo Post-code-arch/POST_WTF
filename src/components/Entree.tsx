@@ -2,19 +2,23 @@
 
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import POSTLogo from "./POSTLogo";
+import Lentille from "./Lentille";
 import styles from "./Entree.module.css";
 
 export type Choix = "agence" | "prod";
 
 /** visuels qui défilent derrière l'entrée Agence */
 const IMAGES = [
-  "/intro/02-mag.webp",
-  "/intro/01-imlead.webp",
-  "/intro/04-banbiom.webp",
-  "/intro/05-astarte.webp",
-  "/intro/07-spoon.webp",
-  "/intro/06-marpharmal.webp",
+  "/entree/01-mag.webp",
+  "/entree/02-imlead.webp",
+  "/entree/03-banbiom.webp",
+  "/entree/04-astarte.webp",
+  "/entree/05-spoon.webp",
+  "/entree/06-marpharmal.webp",
 ];
+/** force du fisheye inversé (0 : image plate) : au repos, côté survolé,
+ *  côté délaissé, et au moment du choix */
+const FORCE = { repos: 0.21, survol: 0.27, delaisse: 0.13, choix: 0.305 };
 /** film en boucle derrière l'entrée Production */
 const FILM = "/travaux/fennec-coffee-roasters/17-application-film-aures-nuit.mp4";
 const FILM_POSTER = "/travaux/fennec-coffee-roasters/17-application-film-aures-nuit-poster.jpg";
@@ -84,11 +88,30 @@ export default function Entree({ onChoix }: { onChoix: (c: Choix) => void }) {
             {c.id === "agence" ? (
               IMAGES.map((src, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={src} src={src} alt="" className={i === image ? styles.on : undefined} />
+                <img
+                  key={src}
+                  src={src}
+                  alt=""
+                  className={i === image ? styles.on : undefined}
+                  data-actif={i === image ? "" : undefined}
+                />
               ))
             ) : (
               <video src={FILM} poster={FILM_POSTER} autoPlay muted loop playsInline />
             )}
+            <Lentille
+              force={
+                choix
+                  ? choix === c.id
+                    ? FORCE.choix
+                    : FORCE.repos
+                  : survol
+                    ? survol === c.id
+                      ? FORCE.survol
+                      : FORCE.delaisse
+                    : FORCE.repos
+              }
+            />
           </span>
 
           <span className={styles.haut}>
@@ -99,7 +122,16 @@ export default function Entree({ onChoix }: { onChoix: (c: Choix) => void }) {
           <span className={styles.bas}>
             <span className={styles.mot} aria-hidden>
               {c.mot.split("").map((l, i) => (
-                <span key={i} style={{ "--i": i } as CSSProperties}>
+                <span
+                  key={i}
+                  style={
+                    {
+                      "--i": i,
+                      // même courbure que les fonds : lettres basses au centre
+                      "--c": (((i / (c.mot.length - 1)) * 2 - 1) ** 2).toFixed(3),
+                    } as CSSProperties
+                  }
+                >
                   {l}
                 </span>
               ))}
