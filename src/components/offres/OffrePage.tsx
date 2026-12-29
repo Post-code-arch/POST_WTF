@@ -121,16 +121,6 @@ export default function OffrePage({
               <Todo label="références" />
             </p>
           )}
-          {offre.logos && (
-            <ul className={styles.logos}>
-              {offre.logos.map((l) => (
-                <li key={l.nom}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={l.src} alt={l.nom} loading="lazy" />
-                </li>
-              ))}
-            </ul>
-          )}
         </section>
       )}
 

@@ -40,8 +40,6 @@ export interface Offre {
   quand: { titre: string | null; texte: string | null; signes: string[] | null };
   /** références : slugs d’études de cas, ou noms ; null = TODO */
   references: string[] | null;
-  /** logos de référence, dans leurs couleurs d'origine */
-  logos?: { nom: string; src: string }[];
   /** ce que ça change — trois résultats */
   changements: string[] | null;
   /** études de cas liées : slugs explicites, ou filtre sur les champs des fiches */
@@ -216,12 +214,7 @@ export const offres: Offre[] = [
     accroche: "Montrer, pas raconter.",
     mention: "Société de production audiovisuelle agréée CNCA.",
     quand: { titre: null, texte: null, signes: null }, // TODO
-    references: ["7elwa-wmoura", "cristor"],
-    // PNUD : logo à ajouter depuis son portail de marque, avec son autorisation
-    logos: [
-      { nom: "Ennahar TV", src: "/references/ennahar-tv.svg" },
-      { nom: "Condor", src: "/references/condor.png" },
-    ],
+    references: [],
     changements: null, // TODO
     travaux: { slugs: ["7elwa-wmoura", "cristor", "fennec-coffee-roasters", "banbiom"] },
     process: PROCESS_TODO, // TODO
