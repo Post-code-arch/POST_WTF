@@ -38,8 +38,6 @@ export interface Offre {
   mention?: string;
   /** section « Quand… » */
   quand: { titre: string | null; texte: string | null; signes: string[] | null };
-  /** références : slugs d’études de cas, ou noms ; null = TODO */
-  references: string[] | null;
   /** ce que ça change — trois résultats */
   changements: string[] | null;
   /** études de cas liées : slugs explicites, ou filtre sur les champs des fiches */
@@ -90,8 +88,6 @@ export const offres: Offre[] = [
         "Vos partenaires perçoivent une structure plus petite que celle que vous êtes.",
       ],
     },
-    // Présidence : étude de cas en brouillon, masquée tant qu'elle n'est pas publiée
-    references: ["imlead", "marpharmal", "astarte-conseils", "presidence"],
     changements: [
       "Une image de groupe lisible par tous.",
       "Un récit que la direction porte.",
@@ -131,7 +127,6 @@ export const offres: Offre[] = [
       ],
     },
     // MAG Agency (Dubaï) ; autres références : TODO
-    references: ["mag-agency"],
     changements: [
       "Une image au standard de vos interlocuteurs.",
       "Une offre lisible en trois langues.",
@@ -162,7 +157,6 @@ export const offres: Offre[] = [
       "Créer une identité, ou remettre à niveau celle qui existe sans casser la reconnaissance. Le signe, la typographie, la couleur, le ton et les règles pour que tout tienne à l'usage.",
     accroche: "Un visage qui tient.",
     quand: { titre: null, texte: null, signes: null }, // TODO
-    references: null, // TODO
     changements: null, // TODO
     travaux: { champs: /identit|charte|syst[èe]me visuel|direction artistique/i },
     process: PROCESS_TODO, // TODO
@@ -188,7 +182,6 @@ export const offres: Offre[] = [
       "Un site clair, rapide, qui ressemble à la marque qui le porte, du site vitrine au portail institutionnel.",
     accroche: "Que ça vive en ligne, proprement.",
     quand: { titre: null, texte: null, signes: null }, // TODO
-    references: null, // TODO
     changements: null, // TODO
     travaux: { champs: /site|web/i },
     process: PROCESS_TODO, // TODO
@@ -214,7 +207,6 @@ export const offres: Offre[] = [
     accroche: "Montrer, pas raconter.",
     mention: "Société de production audiovisuelle agréée CNCA.",
     quand: { titre: null, texte: null, signes: null }, // TODO
-    references: [],
     changements: null, // TODO
     travaux: { slugs: ["7elwa-wmoura", "cristor", "fennec-coffee-roasters", "banbiom"] },
     process: PROCESS_TODO, // TODO
@@ -238,7 +230,6 @@ export const offres: Offre[] = [
     promesse:
       "Un atelier externe sur un rythme régulier : éditions, rapports, présentations, capsules vidéo.",
     quand: { titre: null, texte: null, signes: null }, // TODO
-    references: null, // TODO
     changements: null, // TODO
     travaux: { champs: /content|contenu|[ée]ditorial|[ée]dition/i },
     process: PROCESS_TODO, // TODO

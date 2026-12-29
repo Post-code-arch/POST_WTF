@@ -17,18 +17,6 @@ const FONDATEURS = [
   { nom: "Akram Chikhi Abdellah", role: "co-fondateur" },
 ];
 
-const TRAVAUX = [
-  "IMLEAD",
-  "Fennec Café",
-  "Atelier Spoon",
-  "Astarté",
-  "Marpharma",
-  // TODO — Phase 0 : à expliquer ou retirer (décision post_)
-  "Phase 0",
-  // TODO — Présidence : gardée en off tant que l'étude de cas est en brouillon
-  // "Présidence",
-];
-
 export default function About() {
   return (
     <main className={styles.about}>
@@ -61,16 +49,6 @@ export default function About() {
                   <Todo label="parcours" />
                 </span>
               </li>
-            ))}
-          </ul>
-
-          <h2 className={styles.label}>Références</h2>
-          {/* TODO — liste institutionnelle à fournir */}
-          <Todo label="références institutionnelles" />
-
-          <ul className={styles.works}>
-            {TRAVAUX.map((t) => (
-              <li key={t}>{t}</li>
             ))}
           </ul>
         </div>

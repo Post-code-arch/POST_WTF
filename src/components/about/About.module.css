@@ -115,16 +115,6 @@
   display: none;
 }
 /* liste des travaux, séparée par la virgule arabe */
-.works {
-  list-style: none;
-  margin-top: 2.6em;
-  font-family: var(--fl);
-  font-size: 14px;
-  letter-spacing: 0.02em;
-}
-.works li {
-  padding: 2px 0;
-}
 
 /* ---------- COORDONNÉES (haut droite) ---------- */
 .meta {

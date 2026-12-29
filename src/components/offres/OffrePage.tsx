@@ -20,19 +20,16 @@ const show = (v: unknown) => v != null || SHOW_TODO;
 
 /**
  * Gabarit commun des pages programme / offre :
- * hero · « Quand… » · références · ce que ça change · travaux ·
+ * hero · « Quand… » · ce que ça change · travaux ·
  * comment on travaille · en pratique · clôture.
  */
 export default function OffrePage({
   offre,
   works,
-  references,
 }: {
   offre: Offre;
   /** études de cas liées (déjà filtrées) */
   works: Work[];
-  /** références résolues (noms + lien éventuel) ; null = à fournir */
-  references: { nom: string; href?: string }[] | null;
 }) {
   const { quand, process, pratique } = offre;
   const isProgramme = offre.kind === "programme";
@@ -97,30 +94,6 @@ export default function OffrePage({
               )}
             </div>
           </div>
-        </section>
-      )}
-
-      {/* 3 — références */}
-      {show(references) && (references === null || references.length > 0) && (
-        <section className={styles.sec}>
-          <span className={styles.kicker}>Références</span>
-          {references ? (
-            <div className={styles.refs}>
-              {references.map((r) =>
-                r.href ? (
-                  <Link key={r.nom} href={r.href}>
-                    {r.nom}
-                  </Link>
-                ) : (
-                  <span key={r.nom}>{r.nom}</span>
-                )
-              )}
-            </div>
-          ) : (
-            <p style={{ marginTop: 12 }}>
-              <Todo label="références" />
-            </p>
-          )}
         </section>
       )}
 
