@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
+import Wmoura from "@/components/case/wmoura/Wmoura";
 import Link from "next/link";
 import JustifiedRow from "@/components/JustifiedRow";
 import StickyAside from "@/components/case/StickyAside";
@@ -68,6 +69,9 @@ export default async function ProjectPage({
   const project = getProject(slug);
   if (!project || project.meta.brouillon) notFound();
 
+  // identité propre à ce projet : sa page a sa mise en page
+  if (slug === "7elwa-wmoura") return <Wmoura project={project} />;
+
   const { meta, sections, visuals } = project;
   // variante portrait optionnelle du hero : fichier « NN-hero-mobile.ext »
   const isMobileHero = (v: Visual) => /-hero-mobile\.[a-z0-9]+$/i.test(v.src);
@@ -103,7 +107,7 @@ export default async function ProjectPage({
   // il rejoint la rangée précédente, qui passe à trois.
   const grand = GRAND[slug];
   const isGrand = (v: Visual) =>
-    isFull(v) || !!v.son || (grand?.test(v.src) ?? false);
+    isFull(v) || (grand?.test(v.src) ?? false);
   const rangees = (vs: Visual[]) => {
     const rows: Visual[][] = [];
     let i = 0;

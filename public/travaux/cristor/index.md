@@ -1,35 +1,32 @@
 ---
 slug: cristor
 titre: Cristor
-sousTitre: Quand l'électroménager fait des effets.
+sousTitre: Deux appareils, seuls en scène.
 secteur: Électroménager — Publicité
 type: VFX & packshots
-ordre: 9
-champs: VFX · Packshot · Film publicitaire
+ordre: 10
+champs: VFX · Packshot
 suivant:
   titre: Fennec Café
   slug: fennec-coffee-roasters
-# À COMPLÉTER : année, réalisation, production, agence, équipe
 ---
 
 ## (01) Lecture — (Le dossier)
 
-Cristor vend des cuisinières, des climatiseurs, des réfrigérateurs. Quatre films : un pour la cuisinière, un pour le climatiseur, un dans un showroom, et un film de marque.
+Cristor vend de l'électroménager. Ici, un réfrigérateur et une cuisinière.
 
-Les films racontent la maison. Un couple dans sa cuisine, deux amis sur un canapé, une famille à table. L'appareil est là, au milieu.
+Ce sont des objets du quotidien. Il faut donner envie de les regarder.
 
 ## (02) Direction — (Ce qu'on a posé)
 
-L'effet appartient à l'histoire. Le climatiseur souffle des confettis. La cuisinière se couvre d'une interface bleue. L'air froid se voit.
+L'appareil est seul, sur un fond sombre. Rien autour.
 
-Il arrive d'un coup, dans un décor réel, avec la lumière du décor. Puis le film revient au produit.
+La porte du réfrigérateur se ferme sur sa lumière. La cuisinière sort du noir. La lumière raconte, l'objet ne fait presque rien.
 
 ## (03) Fabrication — (Ce qu'on a fabriqué)
 
-**Les effets.** Des confettis qui traversent la pièce et retombent sur les personnages. Une interface posée sur la vitre du four. Des filets d'air qui sortent des ailettes.
-
-**Les packshots.** L'appareil seul. Un fond sombre, une lumière rasante, et la matière : l'inox, la fonte, le verre, le métal brossé.
+On s'approche. Une poignée, un bouton, un brûleur. La lumière rasante passe sur le métal brossé, l'inox et la fonte, et la matière apparaît.
 
 ## (04) Application — (Ce qu'on a livré)
 
-Les quatre films, à regarder avec le son.
+Une série de packshots animés, du plan large au détail. Elle finit sur la marque.

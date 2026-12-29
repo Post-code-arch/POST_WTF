@@ -111,7 +111,18 @@ export default function WorkGrid({ items }: { items: Work[] }) {
             <div className={styles.workThumb}>
               <div
                 className={styles.workMedia}
-                style={w.image ? { backgroundImage: `url(${w.image})` } : undefined}
+                style={
+                  w.image
+                    ? {
+                        backgroundImage: `url(${w.image})`,
+                        ...(w.logo && {
+                          backgroundColor: w.color,
+                          backgroundSize: "165% auto",
+                          backgroundRepeat: "no-repeat",
+                        }),
+                      }
+                    : undefined
+                }
               />
               {!w.image && (
                 <span className={styles.workText} aria-hidden>

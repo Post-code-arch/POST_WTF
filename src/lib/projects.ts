@@ -33,8 +33,6 @@ export interface Visual {
   poster?: string;
   /** suffixe « -desktop » / « -mobile » : servi seulement sur cet écran */
   only?: "desktop" | "mobile";
-  /** suffixe « -son » : film complet, avec contrôles et son, sans lecture auto */
-  son?: boolean;
 }
 
 export interface Temoignage {
@@ -70,6 +68,8 @@ export interface ProjectMeta {
   ordre?: number;
   /** projet préparé mais non publié : absent des listes et sans page */
   brouillon?: boolean;
+  /** vignette = un logo sur aplat (`couleur`) : jamais recadré en carte */
+  logoVignette?: boolean;
 }
 
 export type SectionBloc = "lecture" | "direction" | "fabrication" | "application";
@@ -262,7 +262,6 @@ function readVisuals(slug: string): Visual[] {
         ratio: readRatio(path.join(dir, f), isVideo),
         ...(poster ? { poster: `/travaux/${slug}/${poster}` } : {}),
         ...(only ? { only } : {}),
-        ...(isVideo && /-son$/.test(base) ? { son: true } : {}),
       } as Visual;
     })
     .filter((v): v is Visual => v !== null)
@@ -320,6 +319,8 @@ export interface GridWork {
   color: string;
   /** visuel de couverture — absent : la carte s'affiche en texte seul */
   image?: string;
+  /** le visuel est un logo : montré entier, sur `color` */
+  logo?: boolean;
   /** phrase du projet (sous-titre, sans guillemets) */
   tagline: string;
   /** étiquettes : le secteur découpé à ses tirets (« Aéronautique — Conseil… ») */
@@ -340,7 +341,7 @@ const DISCIPLINES: { label: string; test: RegExp }[] = [
   { label: "Contenu", test: /content|contenu/i },
   { label: "Photo", test: /photo/i },
   { label: "3D", test: /3d|visualisation/i },
-  { label: "Film", test: /film|vfx/i },
+  { label: "Film", test: /film|vfx|production/i },
 ];
 
 /** disciplines d'un projet, dérivées de ses champs (dédupliquées, ordonnées) */
@@ -363,6 +364,7 @@ export function getProjectsForGrid(): GridWork[] {
       disciplines: disciplinesFor(p.meta.champs),
       color: p.meta.couleur ?? "#262626",
       image: hero?.src,
+      logo: !!p.meta.logoVignette,
       tagline: p.meta.sousTitre.replace(/^\s*«\s*|\s*»\s*$/g, ""),
       tags: p.meta.secteur.split(/\s+—\s+/).map((t) => cap(t.trim())).filter(Boolean),
       annee: String(p.meta.annee ?? ""),
@@ -400,6 +402,5 @@ export const GRAND: Record<string, RegExp> = {
   "fennec-coffee-roasters": /18-application-tassili-oasis\./,
   banbiom:
     /(02-vibe-scene|07-fabrication-tableau-de-bord|11-application-etudes-de-cas|15-application-etude-de-cas)\./,
-  cristor:
-    /(06-direction-confettis|09-fabrication-cuisiniere|14-fabrication-refrigerateur)\./,
+  cristor: /(02-vibe-frigo-plateau|03-direction-frigo-porte)\./,
 };

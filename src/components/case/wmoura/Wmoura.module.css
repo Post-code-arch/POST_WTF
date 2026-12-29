@@ -1,0 +1,405 @@
+/* Identité 7elwa W'moura — limitée à cette page. Couleurs du dossier. */
+.page {
+  --wm-bleu-caisse: #3a5c66;
+  --wm-bleu-nuit: #243c46;
+  --wm-rouge-touche: #c4321f;
+  --wm-encre: #151412;
+  --wm-papier: #efede6;
+  --wm-sepia: #a8602c;
+  --ink: var(--wm-encre);
+  background: var(--wm-papier);
+  color: var(--wm-encre);
+}
+
+/* ---------- logos : une seule encre, la couleur vient de `color` ---------- */
+.logo {
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--src) center / contain no-repeat;
+  mask: var(--src) center / contain no-repeat;
+}
+.logoA {
+  --src: url("/travaux/7elwa-wmoura/logos/logo-A-entete.svg");
+  aspect-ratio: 1488 / 1592;
+}
+.logoB {
+  --src: url("/travaux/7elwa-wmoura/logos/logo-B-lignes.svg");
+  aspect-ratio: 1656 / 800;
+}
+.logoC {
+  --src: url("/travaux/7elwa-wmoura/logos/logo-C-matrice.svg");
+  aspect-ratio: 1560 / 1068;
+}
+.logoD {
+  --src: url("/travaux/7elwa-wmoura/logos/logo-D-codebarre.svg");
+  aspect-ratio: 1776 / 1224;
+}
+
+/* ---------- en-tête : papier sur bleu caisse, champ de points ---------- */
+.tete {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  min-height: 82vh;
+  padding: 120px var(--gutter) 64px;
+  background-color: var(--wm-bleu-caisse);
+  background-image: radial-gradient(rgba(239, 237, 230, 0.16) 2px, transparent 2.5px);
+  background-size: 18px 18px;
+  color: var(--wm-papier);
+}
+.tete p {
+  font-family: var(--wm-font-ticket);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.titre {
+  position: relative;
+  width: min(520px, 76vw);
+  min-width: 160px;
+  animation: retombe 0.9s steps(9) both;
+}
+/* le logo avance, retombe, et lance une onde de points */
+@keyframes retombe {
+  0% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@property --r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.onde {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--wm-papier) 3px, transparent 3.5px);
+  background-size: 18px 18px;
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent calc(var(--r) - 8%),
+    #000 var(--r),
+    transparent calc(var(--r) + 2%)
+  );
+  mask: radial-gradient(
+    circle,
+    transparent calc(var(--r) - 8%),
+    #000 var(--r),
+    transparent calc(var(--r) + 2%)
+  );
+  opacity: 0;
+  animation: onde 1.4s steps(18) 0.85s forwards;
+}
+@keyframes onde {
+  0% {
+    --r: 8%;
+    opacity: 0.7;
+  }
+  100% {
+    --r: 110%;
+    opacity: 0;
+  }
+}
+
+.ouverture {
+  padding-top: clamp(40px, 5vw, 72px);
+}
+
+/* le libellé long ne doit pas écraser la valeur */
+.ouverture.ouverture dl {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
+/* ---------- images : entières, sans filtre ni coins arrondis ---------- */
+.ouverture img,
+.galerie img,
+.portrait {
+  filter: none;
+}
+.pleine {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.galerie {
+  --gutter: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 28px);
+}
+.galerie :global(.gal) {
+  margin-bottom: 0;
+}
+.galerie :global(.gal-cell) {
+  border-radius: 0;
+}
+
+.rubrique {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--wm-font-titre);
+  font-size: clamp(20px, 2vw, 30px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.rubrique span {
+  font-family: var(--wm-font-ticket);
+  font-size: 13px;
+}
+
+/* ---------- personnages ---------- */
+.personnages {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 28px);
+  list-style: none;
+  padding: 0 var(--gutter) clamp(56px, 8vw, 120px);
+}
+.personnages li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 3px dashed var(--wm-encre);
+}
+.personnages .portrait {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: bottom;
+}
+.personnages strong {
+  font-family: var(--wm-font-titre);
+  font-weight: 400;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+.personnages span {
+  font-family: var(--wm-font-ticket);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.portrait {
+  display: block;
+  image-rendering: pixelated;
+}
+.personnages li.alima strong {
+  color: var(--wm-rouge-touche);
+}
+
+/* ---------- le générique : fond bleu nuit ---------- */
+.soir {
+  --ink: var(--wm-papier);
+  background: var(--wm-bleu-nuit);
+  color: var(--wm-papier);
+  padding-top: clamp(48px, 7vw, 100px);
+}
+.soir p {
+  color: var(--wm-papier);
+}
+
+/* ---------- le ticket qui sort de la caisse ---------- */
+.imprime {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px clamp(64px, 9vw, 130px);
+  background: var(--wm-bleu-nuit);
+}
+.fente {
+  width: min(470px, 100%);
+  height: 14px;
+  background: var(--wm-encre);
+}
+.ticket {
+  width: min(432px, 94%);
+  margin-top: -4px;
+  padding: 30px 27px 48px;
+  background: var(--wm-papier);
+  color: var(--wm-encre);
+  font-family: var(--wm-font-ticket);
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+}
+.ticketLogo {
+  width: 100%;
+  margin: 8px 0;
+}
+.mention {
+  font-size: 13px;
+  margin: 12px 0;
+}
+.tiret {
+  border: 0;
+  color: inherit;
+  height: 3px;
+  margin: 16px 0;
+  background: linear-gradient(90deg, currentColor 0 58%, transparent 58% 100%) 0 0 / 13px 3px repeat-x;
+}
+.bandeau {
+  margin: 22px 0 14px;
+  padding: 5px 8px 7px;
+  background: var(--wm-encre);
+  color: var(--wm-papier);
+  font-family: var(--wm-font-titre);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.article {
+  display: grid;
+  grid-template-columns: 101px 1fr;
+  align-items: center;
+  gap: 16px;
+  text-align: right;
+}
+.article p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.article span,
+.credit span {
+  font-size: 12px;
+}
+.article em,
+.article strong,
+.credit strong,
+.total {
+  font-family: var(--wm-font-titre);
+  font-style: normal;
+  font-weight: 400;
+}
+.article em {
+  font-size: 18px;
+}
+.article strong {
+  font-size: clamp(22px, 7vw, 28px);
+  line-height: 1.1;
+}
+.alima {
+  color: var(--wm-rouge-touche);
+}
+.credit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 10px 0;
+  text-align: left;
+}
+.credit strong {
+  text-align: right;
+  font-size: clamp(14px, 4.4vw, 18px);
+  white-space: nowrap;
+}
+.credit strong.long {
+  font-size: clamp(11px, 3.3vw, 14px);
+}
+.post {
+  width: 66%;
+  height: auto;
+  margin: 4px auto;
+}
+.total {
+  font-size: 34px;
+}
+.shukran {
+  font-family: var(--wm-font-arabe);
+  font-size: 44px;
+  line-height: 1.2;
+}
+
+/* le papier avance par lignes ; l'encre naît sépia puis fonce */
+.ticket[data-anim] [data-ligne] {
+  opacity: 0;
+}
+.ticket[data-anim] [data-ligne][data-sortie] {
+  animation: imprime 0.34s steps(4) both, encre 0.9s steps(5) both;
+}
+@keyframes imprime {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes encre {
+  from {
+    opacity: 0.35;
+    filter: sepia(1) brightness(1.5);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* ---------- diffusion ---------- */
+.diffusion {
+  padding-top: clamp(56px, 8vw, 110px);
+}
+
+/* ---------- pied du projet ---------- */
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(48px, 7vw, 96px) var(--gutter);
+  background: var(--wm-encre);
+  color: var(--wm-papier);
+}
+.pied .logoB {
+  width: min(380px, 100%);
+}
+.pied .logoD {
+  width: 170px;
+}
+.pied img {
+  width: 96px;
+  filter: invert(1);
+  opacity: 0.9;
+}
+
+@media (max-width: 1100px) {
+  .personnages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .article {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .article strong {
+    font-size: clamp(16px, 5.5vw, 24px);
+  }
+  .personnages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .titre,
+  .onde {
+    animation: none;
+  }
+}

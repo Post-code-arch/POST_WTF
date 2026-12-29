@@ -10,9 +10,6 @@ import { typo } from "@/lib/typo";
 /* ---------- média ---------- */
 
 function MediaInner({ v }: { v: Visual }) {
-  if (v.son) {
-    return <video src={v.src} poster={v.poster} controls preload="none" playsInline />;
-  }
   if (v.isVideo) {
     return <AutoVideo src={v.src} poster={v.poster} />;
   }

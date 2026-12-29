@@ -216,14 +216,14 @@ export const offres: Offre[] = [
     accroche: "Montrer, pas raconter.",
     mention: "Société de production audiovisuelle agréée CNCA.",
     quand: { titre: null, texte: null, signes: null }, // TODO
-    references: ["cristor"],
+    references: ["7elwa-wmoura", "cristor"],
     // PNUD : logo à ajouter depuis son portail de marque, avec son autorisation
     logos: [
       { nom: "Ennahar TV", src: "/references/ennahar-tv.svg" },
       { nom: "Condor", src: "/references/condor.png" },
     ],
     changements: null, // TODO
-    travaux: { champs: /film|vid[ée]o|motion/i },
+    travaux: { slugs: ["7elwa-wmoura", "cristor", "fennec-coffee-roasters", "banbiom"] },
     process: PROCESS_TODO, // TODO
     pratique: {
       pourQui: "Les organisations qui ont besoin d'un film de référence.",
