@@ -33,6 +33,8 @@ export interface Visual {
   poster?: string;
   /** suffixe « -desktop » / « -mobile » : servi seulement sur cet écran */
   only?: "desktop" | "mobile";
+  /** suffixe « -son » : film complet, avec contrôles et son, sans lecture auto */
+  son?: boolean;
 }
 
 export interface Temoignage {
@@ -56,7 +58,8 @@ export interface ProjectMeta {
   /** site du client (optionnel, affiché dans « Le dossier ») */
   lien?: string;
   type: string;
-  annee: string | number;
+  /** absente tant qu'elle n'est pas confirmée */
+  annee?: string | number;
   champs: string[];
   client?: string;
   couleur?: string;
@@ -259,6 +262,7 @@ function readVisuals(slug: string): Visual[] {
         ratio: readRatio(path.join(dir, f), isVideo),
         ...(poster ? { poster: `/travaux/${slug}/${poster}` } : {}),
         ...(only ? { only } : {}),
+        ...(isVideo && /-son$/.test(base) ? { son: true } : {}),
       } as Visual;
     })
     .filter((v): v is Visual => v !== null)
@@ -336,6 +340,7 @@ const DISCIPLINES: { label: string; test: RegExp }[] = [
   { label: "Contenu", test: /content|contenu/i },
   { label: "Photo", test: /photo/i },
   { label: "3D", test: /3d|visualisation/i },
+  { label: "Film", test: /film|vfx/i },
 ];
 
 /** disciplines d'un projet, dérivées de ses champs (dédupliquées, ordonnées) */
@@ -360,7 +365,7 @@ export function getProjectsForGrid(): GridWork[] {
       image: hero?.src,
       tagline: p.meta.sousTitre.replace(/^\s*«\s*|\s*»\s*$/g, ""),
       tags: p.meta.secteur.split(/\s+—\s+/).map((t) => cap(t.trim())).filter(Boolean),
-      annee: String(p.meta.annee),
+      annee: String(p.meta.annee ?? ""),
     };
   });
 }
@@ -395,4 +400,6 @@ export const GRAND: Record<string, RegExp> = {
   "fennec-coffee-roasters": /18-application-tassili-oasis\./,
   banbiom:
     /(02-vibe-scene|07-fabrication-tableau-de-bord|11-application-etudes-de-cas|15-application-etude-de-cas)\./,
+  cristor:
+    /(06-direction-confettis|09-fabrication-cuisiniere|14-fabrication-refrigerateur)\./,
 };

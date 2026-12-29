@@ -160,6 +160,19 @@
 .refs a:hover {
   opacity: 0.6;
 }
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  margin-top: clamp(24px, 3.4vh, 40px);
+  list-style: none;
+}
+.logos img {
+  display: block;
+  width: auto;
+  height: clamp(42px, 4.4vw, 64px);
+}
 .results {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

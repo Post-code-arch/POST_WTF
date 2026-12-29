@@ -102,7 +102,8 @@ export default async function ProjectPage({
   // reste jamais seul en bout de série (il passerait sur toute la colonne) :
   // il rejoint la rangée précédente, qui passe à trois.
   const grand = GRAND[slug];
-  const isGrand = (v: Visual) => isFull(v) || (grand?.test(v.src) ?? false);
+  const isGrand = (v: Visual) =>
+    isFull(v) || !!v.son || (grand?.test(v.src) ?? false);
   const rangees = (vs: Visual[]) => {
     const rows: Visual[][] = [];
     let i = 0;
@@ -152,7 +153,7 @@ export default async function ProjectPage({
     ["Secteur", meta.secteur],
     ...(meta.gamme ? [["Gamme", meta.gamme] as [string, ReactNode]] : []),
     ...(meta.marches ? [["Marchés", meta.marches] as [string, ReactNode]] : []),
-    ["Année", String(meta.annee)],
+    ...(meta.annee ? [["Année", String(meta.annee)] as [string, ReactNode]] : []),
     [
       "Livrables",
       meta.champs.map((c, i) => (

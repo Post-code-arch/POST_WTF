@@ -76,7 +76,7 @@ export default function WorkPage({ works }: { works: Work[] }) {
                 {w.tags.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
-                <li>{w.annee}</li>
+                {w.annee && <li>{w.annee}</li>}
               </ul>
             </Link>
           ))}
